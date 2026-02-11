@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>WHY 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg,#ffd6e0,#ffc2d1,#ff8fab,#ffb3c6);
+    background-size:400% 400%;
+    animation: gradient 12s ease infinite;
+    font-family:'Poppins',sans-serif;
+    color:#6a0572;
+    text-align:center;
+}
+
+@keyframes gradient {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.page{display:none;flex-direction:column;align-items:center;}
+.active{display:flex;}
+
+h1{
+    font-family:'Pacifico',cursive;
+    font-size:40px;
+    max-width:800px;
+    min-height:90px;
+}
+
+/* Buttons */
+.box{
+    width:240px;
+    padding:14px;
+    margin:12px;
+    background:rgba(255,255,255,0.9);
+    border-radius:40px;
+    color:#ff4d6d;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.box:hover{
+    transform:scale(1.1);
+    background:#fff0f6;
+}
+
+/* Polaroid */
+.polaroid{
+    background:white;
+    padding:20px 20px 60px 20px;
+    border-radius:12px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    margin-top:25px;
+    animation:photoAppear 0.8s ease forwards;
+    transform:scale(0.6) rotate(-8deg);
+    opacity:0;
+}
+
+.polaroid img{
+    width:420px;
+    border-radius:10px;
+}
+
+@keyframes photoAppear{
+    to{
+        transform:scale(1) rotate(0deg);
+        opacity:1;
+    }
+}
+
+/* FINAL TEXT */
+.final-beautiful-text{
+    margin-top:30px;
+    font-size:22px;
+    max-width:700px;
+    line-height:1.6;
+    font-weight:500;
+    color:#b3005e;
+    animation:fadeInText 2s ease;
+}
+
+.final-beautiful-text span{
+    font-size:30px;
+    font-weight:700;
+    color:#ff2e63;
+}
+
+@keyframes fadeInText{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.proposal-box{
+    background:rgba(255,255,255,0.95);
+    padding:35px;
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    animation:pop 0.6s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.5);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    bottom:-10px;
+    font-size:20px;
+    animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+    to{transform:translateY(-100vh);opacity:0;}
+}
+
+/* ================= FOREVER PAGE ================= */
+
+#forever{
+    background: radial-gradient(circle at center,#2b0038,#000);
+    color:white;
+    animation:zoomIn 8s ease forwards;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(1);}
+    to{transform:scale(1.05);}
+}
+
+.forever-container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+.type-small{
+    font-size:28px;
+    margin-bottom:30px;
+    opacity:0.9;
+}
+
+.type-big{
+    font-size:50px;
+    font-weight:700;
+    max-width:900px;
+    line-height:1.4;
+    text-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+.cursor{
+    display:inline-block;
+    width:2px;
+    height:1em;
+    background:white;
+    margin-left:5px;
+    animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:1;}
+}
+
+.sparkle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation:sparkleAnim 3s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes sparkleAnim{
+    0%{transform:translateY(0);opacity:0;}
+    50%{opacity:1;}
+    100%{transform:translateY(-200px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="home" class="page active">
+    <h1 style="font-size:65px;">WHY 💖</h1>
+    <div class="box" onclick="showPage('love')">i love u</div>
+    <div class="box" onclick="showPage('forever')">i'll love u</div>
+</div>
+
+<div id="love" class="page">
+    <h1 id="questionText"></h1>
+    <div id="buttons">
+        <div class="box" onclick="answerYes()">Yes 💖</div>
+        <div class="box" id="noBtn" onmouseover="moveNo()" onclick="handleNo()">No 🙈</div>
+    </div>
+    <div id="imageContainer"></div>
+
+    <div id="finalSlide" style="display:none;">
+        <div class="polaroid">
+            <img src="final.jpeg">
+        </div>
+        <div class="final-beautiful-text">
+            It's still just the beginning… 💫 <br><br>
+            And I want you to know this is only <span>1%</span>  
+            of why I love you. <br><br>
+            There are lifetimes of reasons left to show you. 💖
+        </div>
+        <div class="box" onclick="showProposal()">One More Thing… 💌</div>
+    </div>
+
+    <div id="proposal" style="display:none;">
+        <div class="proposal-box">
+            <div class="polaroid">
+                <img src="ring.jpeg">
+            </div>
+            <h1 style="font-size:38px;">
+                Will u be my forever valentine? 💌❤️
+            </h1>
+        </div>
+    </div>
+</div>
+
+<!-- FOREVER PAGE -->
+<div id="forever" class="page">
+    <div class="forever-container">
+        <div id="typeSmall" class="type-small"></div>
+        <div id="typeBig" class="type-big"></div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music=document.getElementById("bgMusic");
+document.body.addEventListener("click",()=>{music.play();},{once:true});
+
+function showPage(id){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if(id==="love"){startQuestions();}
+    if(id==="forever"){startForeverTyping();}
+}
+
+/* Questions logic remains SAME */
+let currentQuestion=0;
+let noAttempts=0;
+
+const questions=[
+"do u remmember the first ever smiling together",
+"do u remmember when we spent all eve making hearts",
+"do u remmember when all the times we have fought",
+"do u remmember all the times we have slept talking",
+"do u know how much i love ur shyness",
+"do u remmember all the naughty stuff we have done"
+];
+
+function startQuestions(){
+currentQuestion=0;
+noAttempts=0;
+document.getElementById("buttons").style.display="block";
+document.getElementById("finalSlide").style.display="none";
+document.getElementById("proposal").style.display="none";
+document.getElementById("imageContainer").innerHTML="";
+typeText(questions[0]);
+}
+
+function typeText(text){
+const el=document.getElementById("questionText");
+el.innerHTML="";
+let i=0;
+let typing=setInterval(()=>{
+el.innerHTML+=text[i];
+i++;
+if(i>=text.length)clearInterval(typing);
+},35);
+}
+
+function answerYes(){
+document.getElementById("imageContainer").innerHTML=
+`<div class="polaroid">
+<img src="yess${currentQuestion+1}.jpeg" onclick="nextQuestion()">
+</div>`;
+}
+
+function nextQuestion(){
+currentQuestion++;
+document.getElementById("imageContainer").innerHTML="";
+if(currentQuestion<questions.length){
+typeText(questions[currentQuestion]);
+}else{
+document.getElementById("buttons").style.display="none";
+document.getElementById("questionText").innerHTML="";
+document.getElementById("finalSlide").style.display="block";
+}
+}
+
+function moveNo(){
+if(noAttempts<4){
+const btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+}
+}
+
+function handleNo(){
+if(noAttempts<4){
+noAttempts++;
+}else{
+document.getElementById("imageContainer").innerHTML=
+`<div class="polaroid"><img src="no.jpeg"></div>`;
+}
+}
+
+function showProposal(){
+document.getElementById("finalSlide").style.display="none";
+document.getElementById("proposal").style.display="block";
+}
+
+/* Forever typing */
+function startForeverTyping(){
+
+const smallText="Because it's u.";
+const bigText="And u said YESSS… 💖\nMY Forever Valentine.\nHappy Anniversary my Harshita.\nI LOVE U.";
+
+const smallEl=document.getElementById("typeSmall");
+const bigEl=document.getElementById("typeBig");
+
+smallEl.innerHTML="";
+bigEl.innerHTML="";
+
+let i=0;
+function typeSmall(){
+if(i<smallText.length){
+smallEl.innerHTML+=smallText[i];
+i++;
+setTimeout(typeSmall,80);
+}else{
+setTimeout(typeBig,800);
+}
+}
+
+let j=0;
+function typeBig(){
+if(j<bigText.length){
+if(bigText[j]==="\n"){bigEl.innerHTML+="<br>";}
+else{bigEl.innerHTML+=bigText[j];}
+j++;
+setTimeout(typeBig,60);
+}
+}
+
+typeSmall();
+}
+
+/* Sparkles */
+function createSparkle(){
+const s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),3000);
+}
+setInterval(createSparkle,500);
+
+/* Hearts */
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,600);
+
+</script>
+
+</body>
+</html>
